@@ -1,0 +1,5 @@
+faster-whisper
+requests
+pydantic
+supabase
+numpy

@@ -1,0 +1,27 @@
+name: Transcribe Video
+
+on:
+  repository_dispatch:
+    types: [transcribe]
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Transcription
+        run: python github_worker.py
+        env:
+          JOB_ID: ${{ github.event.client_payload.jobId }}
+          VIDEO_URL: ${{ github.event.client_payload.videoUrl }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
